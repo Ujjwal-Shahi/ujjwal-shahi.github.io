@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujjwal Shahi — Portfolio</title>
+<meta name="description" content="Business Analyst & AI builder at NoBroker. Built 5 internal tools: AI call auditor, Event CRM, Society PWA, USP intelligence engine, reporting pipeline.">
+<link rel="canonical" href="https://ujjwal-shahi.github.io">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0F2342;--teal:#0B6E6E;--teal-l:#0E9E9E;--teal-dim:#E0F4F4;--accent:#F0A500;--text:#1A1A2E;--text2:#4A5568;--text3:#718096;--bg:#F7F9FC;--surf:#fff;--border:#E2E8F0;--mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6}
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-brand{font-size:15px;font-weight:600;color:var(--navy);text-decoration:none}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;font-weight:500;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--teal)}
+@media(max-width:660px){.nav-links{display:none}}
+/* HERO */
+.hero{background:var(--navy);padding:80px 2rem 68px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 0%,rgba(11,110,110,.4),transparent 60%);pointer-events:none}
+.eyebrow{font-family:var(--mono);font-size:11px;color:var(--teal-l);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,5.5vw,56px);font-weight:600;color:#fff;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.hero h1 span{color:var(--teal-l)}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.58);max-width:540px;margin:0 auto 32px;font-weight:300;line-height:1.65}
+.htags{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.htag{font-size:10px;font-weight:500;padding:3px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.65);font-family:var(--mono)}
+.hstats{display:flex;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;max-width:620px;margin:0 auto}
+.hs{flex:1;padding:16px 8px;border-right:1px solid rgba(255,255,255,.1);text-align:center}
+.hs:last-child{border-right:none}
+.hs-n{font-size:20px;font-weight:600;color:var(--accent);line-height:1;margin-bottom:3px}
+.hs-l{font-size:9px;color:rgba(255,255,255,.42);letter-spacing:.04em}
+/* SECTIONS */
+.sec{padding:64px 2rem;max-width:980px;margin:0 auto}
+.alt{background:#EEF3F9;margin:0;max-width:100%;padding:64px 2rem}
+.alt .inner{max-width:980px;margin:0 auto}
+.slabel{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+h2{font-size:26px;font-weight:600;color:var(--navy);letter-spacing:-.02em;margin-bottom:28px}
+/* TOOL CARDS */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.tgrid{grid-template-columns:1fr}}
+.tc{background:var(--surf);border:1px solid var(--border);border-radius:11px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.tc:hover{box-shadow:0 6px 24px rgba(11,110,110,.1);transform:translateY(-2px)}
+.tc.open{border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,110,110,.09)}
+.tch{padding:16px 16px 12px;border-bottom:1px solid var(--border);display:flex;gap:11px;align-items:flex-start}
+.tci{width:36px;height:36px;border-radius:8px;background:var(--teal-dim);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.tct{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:1px}
+.tcty{font-size:10px;font-family:var(--mono);color:var(--teal);letter-spacing:.05em}
+.tcb{padding:12px 16px 16px}
+.tcd{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.pill{font-size:10px;font-family:var(--mono);background:#F0F4F8;color:var(--text2);padding:2px 7px;border-radius:3px;border:1px solid var(--border)}
+.det{display:none;border-top:1px solid var(--border);padding-top:12px;margin-top:4px}
+.det.open{display:block}
+.dl{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;margin-top:10px}
+.dl:first-child{margin-top:0}
+.dt{font-size:13px;color:var(--text2);line-height:1.6}
+.fl{list-style:none;display:flex;flex-direction:column;gap:4px}
+.fl li{font-size:12px;color:var(--text2);display:flex;gap:6px;align-items:flex-start;line-height:1.5}
+.fl li::before{content:'▸';color:var(--teal);font-size:9px;margin-top:3px;flex-shrink:0}
+.dnote{display:inline-flex;align-items:center;gap:5px;background:rgba(240,165,0,.09);border:1px solid rgba(240,165,0,.28);border-radius:4px;padding:4px 9px;font-size:11px;color:#92700A;font-weight:500;margin-top:8px}
+.alink{display:inline-flex;align-items:center;gap:5px;background:var(--teal-dim);border:1px solid var(--teal);border-radius:4px;padding:4px 9px;font-size:11px;color:var(--teal);font-weight:500;margin-top:8px;text-decoration:none}
+.tbtn{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--teal);background:none;border:none;cursor:pointer;padding:0;font-family:var(--sans);margin-top:4px}
+.arr{display:inline-block;transition:transform .2s}
+.arr.open{transform:rotate(180deg)}
+/* ARCH */
+.arch-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.atab{font-size:12px;font-weight:500;padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:var(--surf);color:var(--text2);cursor:pointer;transition:all .15s;font-family:var(--sans)}
+.atab:hover{border-color:var(--teal);color:var(--teal)}
+.atab.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.arch-panel{display:none}
+.arch-panel.active{display:block}
+.abox{background:var(--navy);border-radius:12px;padding:28px 24px;overflow-x:auto}
+.atop{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+.adiag{display:flex;flex-direction:column;gap:0;min-width:420px}
+.arow{display:flex;align-items:center;gap:0}
+.an{background:rgba(11,110,110,.2);border:1px solid rgba(11,110,110,.42);border-radius:6px;padding:8px 10px;text-align:center;flex:1;min-width:60px}
+.an.acc{background:rgba(240,165,0,.13);border-color:rgba(240,165,0,.42)}
+.an.db{background:rgba(99,102,241,.17);border-color:rgba(99,102,241,.42)}
+.an.ext{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+.an.grn{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.36)}
+.an.ai{background:rgba(168,85,247,.15);border-color:rgba(168,85,247,.4)}
+.an.pwa{background:rgba(16,185,129,.13);border-color:rgba(16,185,129,.4)}
+.nn{font-size:10px;font-weight:600;color:#fff;font-family:var(--mono);line-height:1.3}
+.ns{font-size:8px;color:rgba(255,255,255,.38);margin-top:1px;font-family:var(--mono)}
+.aar{color:var(--teal-l);font-size:13px;padding:0 4px;flex-shrink:0;opacity:.7}
+.adn{text-align:center;color:var(--teal-l);font-size:13px;margin:3px 0;opacity:.5}
+.agp{flex:.2}
+/* FLOW */
+.fstep{display:flex;gap:16px;align-items:flex-start;padding:16px 10px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:6px;transition:background .15s}
+.fstep:last-child{border-bottom:none}
+.fstep:hover{background:rgba(11,110,110,.03)}
+.sn{width:28px;height:28px;border-radius:50%;background:var(--teal-dim);color:var(--teal);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:var(--mono)}
+.sc{flex:1}
+.st{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.sd{font-size:13px;color:var(--text2);line-height:1.6}
+.scode{margin-top:8px;background:var(--navy);border-radius:6px;padding:10px 12px;font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.78);line-height:1.75;display:none;overflow-x:auto}
+.scode.open{display:block}
+.cc{color:rgba(255,255,255,.3)}.ck{color:#79C0FF}.cs{color:#A5D6FF}.cn{color:#F0A500}.cw{color:#FF7B72}
+/* TIMELINE */
+.tl{position:relative}
+.tl::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:2px;background:var(--border)}
+.tli{display:flex;gap:20px;margin-bottom:24px;position:relative}
+.tldot{width:32px;height:32px;border-radius:50%;background:var(--surf);border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;z-index:1}
+.tlc{flex:1;padding-top:3px}
+.tldate{font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:.05em;margin-bottom:2px}
+.tltitle{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.tlsub{font-size:13px;color:var(--text2)}
+/* SKILLS */
+.sgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.sg{background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:13px}
+.sgl{font-size:10px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px;font-family:var(--mono)}
+.sis{display:flex;flex-wrap:wrap;gap:4px}
+.si{font-size:11px;color:var(--text2);background:var(--bg);padding:2px 7px;border-radius:3px;border:1px solid var(--border)}
+/* COMPARE TABLE */
+.ctab{width:100%;border-collapse:collapse;font-size:12px}
+.ctab th{text-align:left;padding:8px 11px;background:var(--navy);color:rgba(255,255,255,.78);font-weight:500;font-size:10px;font-family:var(--mono);letter-spacing:.04em}
+.ctab th:first-child{border-radius:7px 0 0 0}.ctab th:last-child{border-radius:0 7px 0 0}
+.ctab td{padding:8px 11px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+.ctab tr:last-child td{border-bottom:none}
+.ctab tr:nth-child(even) td{background:rgba(11,110,110,.025)}
+.badge{display:inline-block;font-size:9px;font-family:var(--mono);padding:2px 6px;border-radius:3px;font-weight:500}
+.badge.ai{background:#EDE9FE;color:#5B21B6}.badge.gcp{background:#E0F2FE;color:#0369A1}
+.badge.db{background:#FCE7F3;color:#9D174D}.badge.pwa{background:#D1FAE5;color:#065F46}.badge.gs{background:#FEF3C7;color:#92400E}
+/* ALSO BUILT */
+.ab{background:var(--surf);border:1px solid var(--border);border-radius:9px;padding:18px;margin-top:18px}
+.abt{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:10px}
+.abi{display:flex;flex-direction:column;gap:7px}
+.abitem{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text2);line-height:1.5}
+.abitem::before{content:'⚙';font-size:11px;margin-top:1px;flex-shrink:0}
+/* CONTACT */
+.cbox{background:var(--navy);border-radius:12px;padding:40px 32px;text-align:center}
+.cbox h3{font-size:21px;font-weight:600;color:#fff;margin-bottom:7px;letter-spacing:-.02em}
+.cbox p{color:rgba(255,255,255,.48);font-size:13px;margin-bottom:24px}
+.clinks{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.clink{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:500;text-decoration:none;transition:all .2s}
+.clink.pri{background:var(--teal);color:#fff}.clink.pri:hover{background:var(--teal-l)}
+.clink.gh{background:rgba(255,255,255,.07);color:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.13)}.clink.gh:hover{background:rgba(255,255,255,.13)}
+/* HOSTING GUIDE */
+.hguide{background:var(--navy);border-radius:12px;padding:24px 28px;margin-top:32px}
+.hg-title{font-family:var(--mono);font-size:11px;color:var(--teal-l);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.hsteps{display:flex;flex-direction:column;gap:10px}
+.hstep{display:flex;gap:12px;align-items:flex-start}
+.hnum{width:22px;height:22px;border-radius:50%;background:rgba(11,110,110,.35);border:1px solid rgba(11,110,110,.6);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--teal-l);flex-shrink:0;font-family:var(--mono)}
+.htext{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6}
+.htext code{font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:3px;color:rgba(255,255,255,.9)}
+footer{text-align:center;padding:18px;font-size:11px;color:var(--text3);border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#top">Ujjwal Shahi</a>
+  <div class="nav-links">
+    <a onclick="go('tools')">Tools</a>
+    <a onclick="go('architecture')">Architecture</a>
+    <a onclick="go('flow')">Data Flow</a>
+    <a onclick="go('compare')">Compare</a>
+    <a onclick="go('journey')">Journey</a>
+    <a onclick="go('contact')">Contact</a>
+  </div>
+</nav>
+
+<div id="top" class="hero">
+  <div class="eyebrow">NoBroker Internal Tools · Built Solo · Live in Production</div>
+  <h1>Business Analyst<br><span>who ships products</span></h1>
+  <p class="hero-sub">5 production tools built from scratch — AI audit system, event CRM, property PWA, real estate intelligence engine, automated reporting pipeline. No engineering team.</p>
+  <div class="htags">
+    <span class="htag">Gemini AI</span><span class="htag">GCP Cloud Run</span><span class="htag">Next.js</span>
+    <span class="htag">React + TypeScript</span><span class="htag">Supabase + PostgreSQL</span>
+    <span class="htag">WhatsApp API</span><span class="htag">Apps Script</span><span class="htag">PWA + IndexedDB</span>
+  </div>
+  <div class="hstats">
+    <div class="hs"><div class="hs-n">5</div><div class="hs-l">tools shipped</div></div>
+    <div class="hs"><div class="hs-n">0</div><div class="hs-l">eng. help</div></div>
+    <div class="hs"><div class="hs-n">47+</div><div class="hs-l">RMs on audit</div></div>
+    <div class="hs"><div class="hs-n">200+</div><div class="hs-l">buyers/carnival</div></div>
+    <div class="hs"><div class="hs-n">0</div><div class="hs-l">double-assigns</div></div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<div class="sec" id="tools">
+  <div class="slabel">What I built</div>
+  <h2>Internal tools</h2>
+  <div class="tgrid">
+
+    <div class="tc" id="tc-crm">
+      <div class="tch"><div class="tci">🎪</div><div><div class="tct">Property Carnival CRM</div><div class="tcty">Event · Real-time queue · WhatsApp automation</div></div></div>
+      <div class="tcb">
+        <p class="tcd">Full event CRM for NoBroker Property Carnival. Buyer scans QR → auto-assigned to advisor by language + budget tier → AI shortlists properties → pitch captured → WhatsApp to buyer + ASM. 200 buyers, 0 double-assignments.</p>
+        <div class="pills"><span class="pill">Next.js</span><span class="pill">Supabase</span><span class="pill">GCP Cloud Run</span><span class="pill">WhatsApp API</span><span class="pill">Postgres functions</span></div>
+        <div class="det" id="d-crm">
+          <div class="dl">Problem solved</div><p class="dt">Manual floor-manager assignment → lost leads, double-assignments, no data. This atomically handles the entire buyer journey.</p>
+          <div class="dl">Key engineering</div>
+          <ul class="fl">
+            <li><code style="font-family:var(--mono);font-size:10px;background:#f0f4f8;padding:1px 5px;border-radius:3px">SELECT FOR UPDATE SKIP LOCKED</code> — zero race conditions under 50 concurrent submits</li>
+            <li>Language + budget-tier matching: Hindi ₹1-2Cr buyer → advisor who speaks Hindi and handles that bracket</li>
+            <li>Society match engine: scores by city, budget, BHK, locality, NoBroker focus flag</li>
+            <li>WhatsApp: buyer shortlist + per-ASM handoff fires on pitch submit</li>
+            <li>Load tested: 200 buyers × 15 advisors × 50 concurrent = 0 double-assigns</li>
+          </ul>
+          <div class="dnote">🔒 Proprietary NoBroker tool · Live demo on request</div>
+        </div>
+        <br><button class="tbtn" onclick="tog('crm')">Details <span class="arr" id="a-crm">↓</span></button>
+      </div>
+    </div>
+
+    <div class="tc" id="tc-audit">
+      <div class="tch"><div class="tci">🎙️</div><div><div class="tct">AI Call Quality Analyzer</div><div class="tcty">AI · Multi-agent · Coaching · Leaderboard</div></div></div>
+      <div class="tcb">
+        <p class="tcd">Full-stack call audit platform on Gemini AI. Upload transcript or audio → AI scores 8 parameters → coaching notes, weekly reports, leaderboard, roleplay simulator, society insights. 47 agents, 6 auditors.</p>
+        <div class="pills"><span class="pill">Gemini AI</span><span class="pill">React + TypeScript</span><span class="pill">GCP Cloud Run</span><span class="pill">IndexedDB</span><span class="pill">Bulk processing</span></div>
+        <div class="det" id="d-audit">
+          <div class="dl">Problem solved</div><p class="dt">Manual audits covered 5-10% of calls with inconsistent scoring. Now 100% automated with consistent 8-parameter scoring and auto-generated coaching.</p>
+          <div class="dl">Features built</div>
+          <ul class="fl">
+            <li>Standard (8 params) + No-schedule + Society-specific audit modes</li>
+            <li>Bulk processor — upload 50 transcripts, AI audits all in batch</li>
+            <li>Per-agent trend view — score trajectory, coaching alerts on drops</li>
+            <li>Roleplay simulator — AI plays buyer, RM practises live</li>
+            <li>Pre-call briefing, weekly report generator, best practices synthesis</li>
+            <li>Leaderboard across 47 agents with auditor login system</li>
+          </ul>
+          <a class="allink" href="https://nobroker-call-quality-analyzer-971356418920.us-west1.run.app/" target="_blank" style="display:inline-flex;align-items:center;gap:5px;background:var(--teal-dim);border:1px solid var(--teal);border-radius:4px;padding:4px 9px;font-size:11px;color:var(--teal);font-weight:500;margin-top:8px;text-decoration:none">↗ Open tool (internal login required)</a>
+        </div>
+        <br><button class="tbtn" onclick="tog('audit')">Details <span class="arr" id="a-audit">↓</span></button>
+      </div>
+    </div>
+
+    <div class="tc" id="tc-pwa">
+      <div class="tch"><div class="tci">🏘️</div><div><div class="tct">Society Finder PWA</div><div class="tcty">PWA · Offline-first · GPS sort · Field tool</div></div></div>
+      <div class="tcb">
+        <p class="tcd">Offline-first PWA for field RMs. Downloads all society data to IndexedDB, all filters run locally — no internet needed. City, BHK, price, locality, ASM filters. GPS distance sort. Installable as native app.</p>
+        <div class="pills"><span class="pill">PWA</span><span class="pill">IndexedDB</span><span class="pill">GCS</span><span class="pill">Cloud Run API</span><span class="pill">Offline-first</span></div>
+        <div class="det" id="d-pwa">
+          <div class="dl">Problem solved</div><p class="dt">RMs pitching with outdated WhatsApp screenshots, no internet in the field. This gives every RM live structured data that works offline.</p>
+          <div class="dl">Technical highlights</div>
+          <ul class="fl">
+            <li>Full inventory from Cloud Run → IndexedDB. All filters run locally — zero network calls after sync</li>
+            <li>GPS haversine distance sort — nearest societies first for field visits</li>
+            <li>City alias normalisation: BLR/Bangalore/Bengaluru → one canonical name</li>
+            <li>120+ NoBroker focus societies flagged and highlighted</li>
+            <li>Service worker caching — installable on Android/iOS home screen</li>
+          </ul>
+          <a class="allink" href="https://storage.googleapis.com/society-pwa-new-nobroker/index.html" target="_blank" style="display:inline-flex;align-items:center;gap:5px;background:var(--teal-dim);border:1px solid var(--teal);border-radius:4px;padding:4px 9px;font-size:11px;color:var(--teal);font-weight:500;margin-top:8px;text-decoration:none">↗ Open tool (internal login required)</a>
+        </div>
+        <br><button class="tbtn" onclick="tog('pwa')">Details <span class="arr" id="a-pwa">↓</span></button>
+      </div>
+    </div>
+
+    <div class="tc" id="tc-usp">
+      <div class="tch"><div class="tci">🏛️</div><div><div class="tct">Project Intelligence (USP) Tool</div><div class="tcty">AI · RERA intel · 3-stage pipeline · 100 concurrent users</div></div></div>
+      <div class="tcb">
+        <p class="tcd">Real estate intelligence engine. Type a society → 3-stage Gemini pipeline returns USPs, builder reputation, RERA number, connectivity, rare features, project score. Handles 100 concurrent users via in-flight promise deduplication.</p>
+        <div class="pills"><span class="pill">Gemini AI</span><span class="pill">React + TypeScript</span><span class="pill">Google Search grounding</span><span class="pill">Express</span><span class="pill">In-memory dedup</span></div>
+        <div class="det" id="d-usp">
+          <div class="dl">Problem solved</div><p class="dt">RMs manually Googled RERA, builder track record, connectivity before buyer calls — got inconsistent answers. This gives instant verified intel in 2s.</p>
+          <div class="dl">Architecture highlights</div>
+          <ul class="fl">
+            <li>3-stage pipeline: instant profile (2s) → live web verification (8-14s) → extended demographics (2s)</li>
+            <li>Promise deduplication: 100 users searching same society = 1 API call, not 100</li>
+            <li>Honesty principle: RERA numbers never fabricated on failure — returns "Couldn't verify"</li>
+            <li>Voice input + WhatsApp share built in</li>
+          </ul>
+          <a class="allink" href="https://aistudio.google.com/apps/8576f61a-74eb-4546-855a-67d39ce25694?showAssistant=true&showCode=true" target="_blank" style="display:inline-flex;align-items:center;gap:5px;background:var(--teal-dim);border:1px solid var(--teal);border-radius:4px;padding:4px 9px;font-size:11px;color:var(--teal);font-weight:500;margin-top:8px;text-decoration:none">↗ View on Google AI Studio</a>
+        </div>
+        <br><button class="tbtn" onclick="tog('usp')">Details <span class="arr" id="a-usp">↓</span></button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ab">
+    <div class="abt">Also built — Google Apps Script automations</div>
+    <div class="abi">
+      <div class="abitem"><div><strong>Automated reporting pipeline</strong> — Pulls data from multiple Sheets sources, computes funnel metrics (leads → pitches → closures → revenue), pushes weekly digest to leadership. Eliminated 2-3 hrs manual work per week.</div></div>
+      <div class="abitem"><div><strong>Advisor leaderboard automation</strong> — Auto-refreshes performance rankings across resale team, sends formatted summary to team channel.</div></div>
+      <div class="abitem"><div><strong>KPI anomaly alerts</strong> — Monitors key metrics daily, triggers alert when conversion rate or call volume drops below threshold.</div></div>
+      <div class="abitem"><div><strong>Data sync scripts</strong> — Keeps Sheets in sync with Cloud Run APIs and Supabase, reducing manual data entry across ops team.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ARCHITECTURE — TABBED, ALL 4 -->
+<div class="alt" id="architecture">
+  <div class="inner">
+    <div class="slabel">System design</div>
+    <h2>Tool architectures</h2>
+    <div class="arch-tabs">
+      <button class="atab active" onclick="showArch('crm',this)">Carnival CRM</button>
+      <button class="atab" onclick="showArch('audit',this)">Call Auditor</button>
+      <button class="atab" onclick="showArch('pwa',this)">Society PWA</button>
+      <button class="atab" onclick="showArch('usp',this)">USP Tool</button>
+    </div>
+
+    <!-- CRM ARCH -->
+    <div class="arch-panel active" id="arch-crm">
+      <div class="abox">
+        <div class="atop">// property carnival crm — next.js + supabase + gcp + whatsapp</div>
+        <div class="adiag">
+          <div class="arow">
+            <div class="an"><div class="nn">Buyer</div><div class="ns">QR scan → form</div></div>
+            <div class="agp"></div>
+            <div class="an"><div class="nn">Advisor tablet</div><div class="ns">PIN auth</div></div>
+            <div class="agp"></div>
+            <div class="an"><div class="nn">Floor Manager</div><div class="ns">queue dashboard</div></div>
+          </div>
+          <div class="adn">↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓</div>
+          <div class="arow"><div class="an acc" style="flex:3"><div class="nn">Next.js API Routes — GCP Cloud Run (asia-south1)</div><div class="ns">/buyer/intake · /advisor/current · /pitch/submit · /admin/queue-stats · /admin/analytics · +10 more</div></div></div>
+          <div class="adn">↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓</div>
+          <div class="arow">
+            <div class="an db" style="flex:2"><div class="nn">Supabase (PostgreSQL)</div><div class="ns">buyers · requirements · queue · staff · pitches · societies_cache</div></div>
+            <div class="aar">←→</div>
+            <div class="an ext" style="flex:1"><div class="nn">NoBroker Cloud Run</div><div class="ns">/society-all cache</div></div>
+          </div>
+          <div class="adn">↓</div>
+          <div class="arow">
+            <div class="an grn"><div class="nn">assign_next_buyer()</div><div class="ns">Postgres fn · SKIP LOCKED</div></div>
+            <div class="aar">→</div>
+            <div class="an ext"><div class="nn">WhatsApp (Interakt)</div><div class="ns">buyer + ASM templates</div></div>
+            <div class="aar">→</div>
+            <div class="an ext"><div class="nn">CSV Export</div><div class="ns">→ NoBroker main CRM</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT ARCH -->
+    <div class="arch-panel" id="arch-audit">
+      <div class="abox">
+        <div class="atop">// ai call auditor — react + gemini + gcp cloud run + indexeddb</div>
+        <div class="adiag">
+          <div class="arow">
+            <div class="an"><div class="nn">Auditor login</div><div class="ns">email PIN auth</div></div>
+            <div class="agp"></div>
+            <div class="an"><div class="nn">Transcript / Audio</div><div class="ns">upload or paste</div></div>
+            <div class="agp"></div>
+            <div class="an"><div class="nn">Bulk upload</div><div class="ns">50 files at once</div></div>
+          </div>
+          <div class="adn">↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓</div>
+          <div class="arow"><div class="an acc" style="flex:3"><div class="nn">React App — GCP Cloud Run (us-west1)</div><div class="ns">Express server proxies all Gemini calls · rate limit handling · deduplication</div></div></div>
+          <div class="adn">↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓</div>
+          <div class="arow">
+            <div class="an ai" style="flex:2"><div class="nn">Gemini AI (Google AI Studio)</div><div class="ns">analyzeCallTranscript · analyzeEffortCall · analyzeSocietyProjectCall · roleplay/chat · pre-call brief</div></div>
+            <div class="aar">→</div>
+            <div class="an db" style="flex:1"><div class="nn">IndexedDB (local)</div><div class="ns">audit history · agents · auditors · bulk queue</div></div>
+          </div>
+          <div class="adn">↓</div>
+          <div class="arow">
+            <div class="an grn"><div class="nn">Dashboard + Leaderboard</div><div class="ns">score trends · coaching alerts · weekly report</div></div>
+            <div class="aar">→</div>
+            <div class="an ext"><div class="nn">Society Insights</div><div class="ns">objection patterns by property</div></div>
+            <div class="aar">→</div>
+            <div class="an ext"><div class="nn">Roleplay Simulator</div><div class="ns">AI buyer · live objection practice</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PWA ARCH -->
+    <div class="arch-panel" id="arch-pwa">
+      <div class="abox">
+        <div class="atop">// society finder pwa — offline-first · indexeddb · gcs · cloud run api</div>
+        <div class="adiag">
+          <div class="arow">
+            <div class="an"><div class="nn">RM installs PWA</div><div class="ns">Android / iOS home screen</div></div>
+            <div class="agp"></div>
+            <div class="an"><div class="nn">First load (online)</div><div class="ns">sync all data once</div></div>
+            <div class="agp"></div>
+            <div class="an"><div class="nn">Field use (offline)</div><div class="ns">all filters local</div></div>
+          </div>
+          <div class="adn">↓ first sync only &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓ cached thereafter</div>
+          <div class="arow">
+            <div class="an acc" style="flex:1"><div class="nn">GCS static host</div><div class="ns">society-pwa-new-nobroker</div></div>
+            <div class="aar">←</div>
+            <div class="an ext" style="flex:2"><div class="nn">Cloud Run API (asia-south1)</div><div class="ns">/society-all · /inventory · concurrency: 2</div></div>
+            <div class="aar">+</div>
+            <div class="an ext" style="flex:1"><div class="nn">Google Sheets</div><div class="ns">ASM phones · focus list · lat/lng</div></div>
+          </div>
+          <div class="adn">↓</div>
+          <div class="arow">
+            <div class="an pwa" style="flex:2"><div class="nn">IndexedDB (on-device)</div><div class="ns">societies · inventory · units · asm map · focus set · metadata</div></div>
+            <div class="aar">→</div>
+            <div class="an grn" style="flex:2"><div class="nn">Local match engine</div><div class="ns">city · BHK · price · locality · ASM filter · GPS haversine sort</div></div>
+          </div>
+          <div class="adn">↓</div>
+          <div class="arow">
+            <div class="an"><div class="nn">Society cards</div><div class="ns">units · price · ASM contact</div></div>
+            <div class="aar">→</div>
+            <div class="an ext"><div class="nn">USP deep link</div><div class="ns">→ society intel tool</div></div>
+            <div class="aar">→</div>
+            <div class="an ext"><div class="nn">Service Worker</div><div class="ns">offline cache · installable</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USP ARCH -->
+    <div class="arch-panel" id="arch-usp">
+      <div class="abox">
+        <div class="atop">// usp intelligence tool — 3-stage gemini pipeline · promise dedup · honesty principle</div>
+        <div class="adiag">
+          <div class="arow">
+            <div class="an"><div class="nn">RM types / speaks</div><div class="ns">society name + city</div></div>
+            <div class="agp"></div>
+            <div class="an"><div class="nn">Recent searches</div><div class="ns">client-side cache</div></div>
+            <div class="agp"></div>
+            <div class="an"><div class="nn">100 concurrent users</div><div class="ns">same query → 1 API call</div></div>
+          </div>
+          <div class="adn">↓</div>
+          <div class="arow"><div class="an acc" style="flex:3"><div class="nn">Express Server — GCP Cloud Run (us-west1)</div><div class="ns">in-flight Promise deduplicator · activePendingQueries Map · 14s / 8s timeouts</div></div></div>
+          <div class="adn">↓ 3 parallel stages</div>
+          <div class="arow">
+            <div class="an ai"><div class="nn">Stage 1: Instant (2s)</div><div class="ns">POST /api/project · internal knowledge · builder + score + USPs</div></div>
+            <div class="aar">+</div>
+            <div class="an ai"><div class="nn">Stage 2: Verify (8-14s)</div><div class="ns">POST /api/verify · Google Search grounding · RERA · floors · distances</div></div>
+            <div class="aar">+</div>
+            <div class="an ai"><div class="nn">Stage 3: Extended (2s)</div><div class="ns">POST /api/extended · BHK splits · builder track record</div></div>
+          </div>
+          <div class="adn">↓</div>
+          <div class="arow">
+            <div class="an grn" style="flex:2"><div class="nn">Honesty Principle</div><div class="ns">RERA failure → "Couldn't verify" · never fabricate legal registration IDs</div></div>
+            <div class="aar">→</div>
+            <div class="an ext" style="flex:1"><div class="nn">WhatsApp share</div><div class="ns">one-tap intel card to buyer</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FLOW -->
+<div class="sec" id="flow">
+  <div class="slabel">Buyer journey</div>
+  <h2>End-to-end data flow</h2>
+  <div>
+    <div class="fstep" onclick="tf('f1')"><div class="sn">1</div><div class="sc"><div class="st">Buyer walks in → scans QR → fills intake form</div><div class="sd">Name, phone, budget, BHK, location pref, language. Rate-limited. RSVP dedup via phone hash.</div><div class="scode" id="f1"><span class="cc">// POST /api/buyer/intake</span>
+{ <span class="ck">"name"</span>: <span class="cs">"Rohit Sharma"</span>, <span class="ck">"budget_min_cr"</span>: <span class="cn">1.5</span>, <span class="ck">"budget_max_cr"</span>: <span class="cn">2.5</span>,
+  <span class="ck">"bhk"</span>: <span class="cs">"3"</span>, <span class="ck">"language"</span>: <span class="cs">"hi"</span>, <span class="ck">"location_pref"</span>: [<span class="cs">"whitefield"</span>] }
+<span class="cc">// → { "queue_position": 4, "estimated_wait_min": 8 }</span></div></div></div>
+    <div class="fstep" onclick="tf('f2')"><div class="sn">2</div><div class="sc"><div class="st">Postgres atomically assigns advisor — language + budget tier match</div><div class="sd"><code style="font-family:var(--mono);font-size:11px;background:#f0f4f8;padding:1px 4px;border-radius:3px">SELECT FOR UPDATE SKIP LOCKED</code> — no double-assign under 50 concurrent submits.</div><div class="scode" id="f2"><span class="cw">SELECT</span> q.*, b.language, r.budget_max_cr <span class="cw">FROM</span> queue q
+  <span class="cw">JOIN</span> buyers b <span class="cw">ON</span> b.id = q.buyer_id <span class="cw">WHERE</span> q.status = <span class="cs">'waiting'</span>
+  <span class="cw">ORDER BY</span> q.joined_at <span class="cw">ASC FOR UPDATE SKIP LOCKED LIMIT</span> <span class="cn">1</span>;</div></div></div>
+    <div class="fstep" onclick="tf('f3')"><div class="sn">3</div><div class="sc"><div class="st">Advisor gets AI-scored society shortlist</div><div class="sd">Match engine scores by city, budget, BHK, locality, focus flag. Top 5 with reasons.</div><div class="scode" id="f3"><span class="cc">// GET /api/advisor/current → shortlist</span>
+{ <span class="ck">"society_name"</span>: <span class="cs">"Prestige Lakeside"</span>, <span class="ck">"score"</span>: <span class="cn">195</span>,
+  <span class="ck">"reasons"</span>: [<span class="cs">"city match"</span>, <span class="cs">"budget center"</span>, <span class="cs">"3BHK available"</span>] }</div></div></div>
+    <div class="fstep" onclick="tf('f4')"><div class="sn">4</div><div class="sc"><div class="st">Pitch submitted → WhatsApp fires to buyer + each ASM</div><div class="sd">Societies locked, visit intent, temperature tagged. Advisor freed, next buyer auto-assigned.</div><div class="scode" id="f4"><span class="cc">// POST /api/pitch/submit → WhatsApp to buyer + ASMs → advisor freed → next buyer assigned</span>
+{ <span class="ck">"societies_locked"</span>: [<span class="cs">"Prestige Lakeside"</span>], <span class="ck">"visit_intent"</span>: <span class="cw">true</span>, <span class="ck">"temperature"</span>: <span class="cs">"hot"</span> }</div></div></div>
+    <div class="fstep" onclick="tf('f5')"><div class="sn">5</div><div class="sc"><div class="st">Event ends → CSV export to NoBroker main CRM</div><div class="sd">Consent-filtered (DPDP). 14-day retention then phone numbers deleted.</div><div class="scode" id="f5"><span class="cc">// GET /api/admin/export?format=csv → carnival-export-2026-07-24.csv</span>
+<span class="cc">// Excludes consent_flag = false rows (DPDP compliance)</span></div></div></div>
+  </div>
+</div>
+
+<!-- COMPARE -->
+<div class="alt" id="compare">
+  <div class="inner">
+    <div class="slabel">All tools at a glance</div>
+    <h2>Tool comparison</h2>
+    <div style="overflow-x:auto;border-radius:9px;border:1px solid var(--border)">
+      <table class="ctab">
+        <thead><tr><th>Tool</th><th>Stack</th><th>Users</th><th>Problem solved</th><th>Deployed</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Carnival CRM</strong></td><td><span class="badge gcp">GCP</span> <span class="badge db">Supabase</span> Next.js</td><td>Advisors, floor managers, buyers</td><td>Manual assignment → atomic queue, 0 double-assigns</td><td>Cloud Run asia-south1</td></tr>
+          <tr><td><strong>Call Quality Analyzer</strong></td><td><span class="badge ai">Gemini AI</span> <span class="badge gcp">GCP</span> React+TS</td><td>47 agents, 6 auditors</td><td>5% manual coverage → 100% automated audit + coaching</td><td>Cloud Run us-west1</td></tr>
+          <tr><td><strong>Society Finder PWA</strong></td><td><span class="badge pwa">PWA</span> IndexedDB Cloud Run</td><td>Field RMs</td><td>Stale screenshots → offline-first live data, GPS sort</td><td>Google Cloud Storage</td></tr>
+          <tr><td><strong>USP Intelligence Tool</strong></td><td><span class="badge ai">Gemini AI</span> React+TS Express</td><td>All RMs</td><td>Manual Googling → 3-stage AI pipeline, 2s response</td><td>Cloud Run us-west1</td></tr>
+          <tr><td><strong>Reporting Pipeline</strong></td><td><span class="badge gs">Apps Script</span> Sheets Power BI</td><td>Leadership team</td><td>2-3 hrs manual reporting → automated on schedule</td><td>Google Apps Script</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNEY -->
+<div class="sec" id="journey">
+  <div class="slabel">Career arc</div>
+  <h2>From field to builder</h2>
+  <div class="tl">
+    <div class="tli"><div class="tldot">🤝</div><div class="tlc"><div class="tldate">Mar 2023 – Aug 2023</div><div class="tltitle">Relationship Manager · NoBroker</div><div class="tlsub">Frontline property deals. Built structured follow-up systems that later became the CRM design foundation.</div></div></div>
+    <div class="tli"><div class="tldot">📊</div><div class="tlc"><div class="tldate">Sep 2023 – Oct 2024</div><div class="tltitle">Unit Head · NoBroker</div><div class="tlsub">Supervised 5–6 RMs. Daily KPI reviews. Identified process gaps that became the tools above.</div></div></div>
+    <div class="tli"><div class="tldot">👥</div><div class="tlc"><div class="tldate">Oct 2024 – Dec 2025</div><div class="tltitle">Team Leader · NoBroker</div><div class="tlsub">Led 45 RMs and 3 Unit Heads. Designed training programs, built retention playbooks, owned revenue targets.</div></div></div>
+    <div class="tli"><div class="tldot">🛠️</div><div class="tlc"><div class="tldate">Jan 2026 – Present</div><div class="tltitle">Business Analyst · NoBroker Resale</div><div class="tlsub">Own full data stack. 5 tools built and shipped solo. Revenue insights weekly to leadership. Open to Solutions Engineer / Technical PM roles.</div></div></div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="alt">
+  <div class="inner">
+    <div class="slabel">Capabilities</div>
+    <h2>Skills & stack</h2>
+    <div class="sgg">
+      <div class="sg"><div class="sgl">AI & Automation</div><div class="sis"><span class="si">Gemini AI</span><span class="si">Google AI Studio</span><span class="si">Prompt Engineering</span><span class="si">Multi-agent systems</span><span class="si">Voice analysis</span><span class="si">Apps Script</span></div></div>
+      <div class="sg"><div class="sgl">Cloud & Dev</div><div class="sis"><span class="si">GCP Cloud Run</span><span class="si">Google Cloud Storage</span><span class="si">Next.js</span><span class="si">React + TypeScript</span><span class="si">Supabase</span><span class="si">PostgreSQL</span><span class="si">REST APIs</span><span class="si">PWA</span><span class="si">IndexedDB</span></div></div>
+      <div class="sg"><div class="sgl">Analytics & BI</div><div class="sis"><span class="si">Excel (Advanced)</span><span class="si">Power BI</span><span class="si">Google Sheets</span><span class="si">Funnel Analysis</span><span class="si">KPI Design</span><span class="si">Revenue Forecasting</span></div></div>
+      <div class="sg"><div class="sgl">Leadership</div><div class="sis"><span class="si">Team of 45+</span><span class="si">Stakeholder Mgmt</span><span class="si">Training Design</span><span class="si">Process Optimisation</span><span class="si">Cross-functional delivery</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sec" id="contact" style="padding-top:40px">
+  <div class="cbox">
+    <h3>Let's talk</h3>
+    <p>All tools are proprietary NoBroker products. I can walk through architecture, demo live, and share code on request.</p>
+    <div class="clinks">
+      <a class="clink pri" href="mailto:klujjwal62@gmail.com">klujjwal62@gmail.com</a>
+      <a class="clink gh" href="tel:+916394068471">+91 6394068471</a>
+      <a class="clink gh" href="https://www.linkedin.com/in/ujjwal-shahi" target="_blank">LinkedIn ↗</a>
+      <a class="clink gh" href="https://aistudio.google.com/apps/8576f61a-74eb-4546-855a-67d39ce25694?showAssistant=true&showCode=true" target="_blank">USP Tool ↗</a>
+    </div>
+  </div>
+
+  <!-- GITHUB HOSTING GUIDE -->
+  <div class="hguide">
+    <div class="hg-title">// Host this portfolio on GitHub Pages — free forever</div>
+    <div class="hsteps">
+      <div class="hstep"><div class="hnum">1</div><div class="htext">Go to <a href="https://github.com/new" target="_blank" style="color:var(--teal-l)">github.com/new</a> → create repo named exactly <code>ujjwal-shahi.github.io</code></div></div>
+      <div class="hstep"><div class="hnum">2</div><div class="htext">Upload this HTML file → rename it to <code>index.html</code> in the repo</div></div>
+      <div class="hstep"><div class="hnum">3</div><div class="htext">Go to repo Settings → Pages → Source: <code>Deploy from branch</code> → Branch: <code>main</code> → folder: <code>/ (root)</code> → Save</div></div>
+      <div class="hstep"><div class="hnum">4</div><div class="htext">Wait ~2 minutes → live at <code>https://ujjwal-shahi.github.io</code></div></div>
+      <div class="hstep"><div class="hnum">5</div><div class="htext">Add this URL to your LinkedIn headline, resume, and every job application</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>Ujjwal Shahi · Business Analyst · NoBroker · Bangalore 2026 · <a href="https://ujjwal-shahi.github.io" style="color:var(--teal)">ujjwal-shahi.github.io</a></footer>
+
+<script>
+function showArch(id,btn){
+  document.querySelectorAll('.arch-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('arch-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function tog(id){
+  const d=document.getElementById('d-'+id),a=document.getElementById('a-'+id),c=document.getElementById('tc-'+id);
+  const o=d.classList.contains('open');
+  d.classList.toggle('open',!o);a.classList.toggle('open',!o);c.classList.toggle('open',!o);
+  a.textContent=o?'↓':'↑';
+}
+function tf(id){document.getElementById(id).classList.toggle('open')}
+// Nav scroll
+function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+// Entrance animations
+document.querySelectorAll('.tc,.tli,.fstep').forEach((el,i)=>{
+  el.style.opacity='0';el.style.transform='translateY(12px)';
+  el.style.transition='opacity .32s ease,transform .32s ease';
+  new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){setTimeout(()=>{el.style.opacity='1';el.style.transform='translateY(0)'},i%4*65)}});
+  },{threshold:.1}).observe(el);
+});
+</script>
+</body>
+</html>
