@@ -529,11 +529,57 @@ footer{text-align:center;padding:18px;font-size:11px;color:var(--text3);border-t
   <div class="inner">
     <div class="slabel">Capabilities</div>
     <h2>Skills & stack</h2>
-    <div class="sgg">
-      <div class="sg"><div class="sgl">AI & Automation</div><div class="sis"><span class="si">Gemini AI</span><span class="si">Google AI Studio</span><span class="si">Prompt Engineering</span><span class="si">Multi-agent systems</span><span class="si">Voice analysis</span><span class="si">Apps Script</span></div></div>
-      <div class="sg"><div class="sgl">Cloud & Dev</div><div class="sis"><span class="si">GCP Cloud Run</span><span class="si">Google Cloud Storage</span><span class="si">Next.js</span><span class="si">React + TypeScript</span><span class="si">Supabase</span><span class="si">PostgreSQL</span><span class="si">REST APIs</span><span class="si">PWA</span><span class="si">IndexedDB</span></div></div>
-      <div class="sg"><div class="sgl">Analytics & BI</div><div class="sis"><span class="si">Excel (Advanced)</span><span class="si">Power BI</span><span class="si">Google Sheets</span><span class="si">Funnel Analysis</span><span class="si">KPI Design</span><span class="si">Revenue Forecasting</span></div></div>
-      <div class="sg"><div class="sgl">Leadership</div><div class="sis"><span class="si">Team of 45+</span><span class="si">Stakeholder Mgmt</span><span class="si">Training Design</span><span class="si">Process Optimisation</span><span class="si">Cross-functional delivery</span></div></div>
+    <style>
+    .sgg2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:640px){.sgg2{grid-template-columns:1fr}}
+    .sg2{background:var(--surf);border:1px solid var(--border);border-radius:9px;padding:16px}
+    .sgl2{font-size:10px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;font-family:var(--mono)}
+    .skrow{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid var(--border)}
+    .skrow:last-child{border-bottom:none}
+    .skname{font-size:12px;font-weight:500;color:var(--text)}
+    .skproof{font-size:10px;color:var(--teal);font-family:var(--mono);background:var(--teal-dim);padding:2px 8px;border-radius:3px;cursor:pointer;white-space:nowrap;border:none;transition:all .15s}
+    .skproof:hover{background:var(--teal);color:#fff}
+    </style>
+    <p style="font-size:12px;color:var(--text3);margin-bottom:16px">Click any tag to see where I used it →</p>
+    <div class="sgg2">
+      <div class="sg2">
+        <div class="sgl2">AI & Automation</div>
+        <div class="skrow"><span class="skname">Gemini AI</span><span class="skproof" onclick="go('tools')">Call Auditor + USP Tool</span></div>
+        <div class="skrow"><span class="skname">Google AI Studio</span><span class="skproof" onclick="go('tools')">USP Intelligence Tool</span></div>
+        <div class="skrow"><span class="skname">Prompt Engineering</span><span class="skproof" onclick="go('tools')">Multi-stage pipelines</span></div>
+        <div class="skrow"><span class="skname">Multi-agent Systems</span><span class="skproof" onclick="go('tools')">8-param audit engine</span></div>
+        <div class="skrow"><span class="skname">Voice Analysis</span><span class="skproof" onclick="go('tools')">Call Quality Analyzer</span></div>
+        <div class="skrow"><span class="skname">Apps Script</span><span class="skproof" onclick="go('tools')">Reporting Pipeline</span></div>
+      </div>
+      <div class="sg2">
+        <div class="sgl2">Cloud & Dev</div>
+        <div class="skrow"><span class="skname">GCP Cloud Run</span><span class="skproof" onclick="go('architecture')">CRM + Audit Tool</span></div>
+        <div class="skrow"><span class="skname">Next.js</span><span class="skproof" onclick="go('architecture')">Carnival CRM</span></div>
+        <div class="skrow"><span class="skname">React + TypeScript</span><span class="skproof" onclick="go('tools')">Auditor + USP Tool</span></div>
+        <div class="skrow"><span class="skname">PostgreSQL + SQL</span><span class="skproof" onclick="go('architecture')">SKIP LOCKED engine</span></div>
+        <div class="skrow"><span class="skname">BigQuery</span><span class="skproof" onclick="go('tools')">Resale data pipeline</span></div>
+        <div class="skrow"><span class="skname">FastAPI + REST APIs</span><span class="skproof" onclick="go('architecture')">USP Tool backend</span></div>
+        <div class="skrow"><span class="skname">PWA + IndexedDB</span><span class="skproof" onclick="go('architecture')">Society Finder PWA</span></div>
+        <div class="skrow"><span class="skname">Supabase</span><span class="skproof" onclick="go('architecture')">Carnival CRM DB</span></div>
+      </div>
+      <div class="sg2">
+        <div class="sgl2">Analytics & BI</div>
+        <div class="skrow"><span class="skname">Power BI</span><span class="skproof" onclick="go('tools')">Resale dashboards</span></div>
+        <div class="skrow"><span class="skname">Excel (Advanced)</span><span class="skproof" onclick="go('tools')">KPI tracking + reports</span></div>
+        <div class="skrow"><span class="skname">Funnel Analysis</span><span class="skproof" onclick="go('tools')">Weekly revenue insights</span></div>
+        <div class="skrow"><span class="skname">KPI Design</span><span class="skproof" onclick="go('journey')">Team Leader — 45 RMs</span></div>
+        <div class="skrow"><span class="skname">Revenue Forecasting</span><span class="skproof" onclick="go('tools')">Reporting Pipeline</span></div>
+        <div class="skrow"><span class="skname">Google Sheets</span><span class="skproof" onclick="go('tools')">ASM map + data sync</span></div>
+      </div>
+      <div class="sg2">
+        <div class="sgl2">Leadership & Delivery</div>
+        <div class="skrow"><span class="skname">Team Management</span><span class="skproof" onclick="go('journey')">45 RMs + 3 Unit Heads</span></div>
+        <div class="skrow"><span class="skname">Stakeholder Mgmt</span><span class="skproof" onclick="go('tools')">Sales + Ops + Leadership</span></div>
+        <div class="skrow"><span class="skname">Product Adoption</span><span class="skproof" onclick="go('tools')">47 RMs onboarded</span></div>
+        <div class="skrow"><span class="skname">Customer Onboarding</span><span class="skproof" onclick="go('tools')">Training + docs</span></div>
+        <div class="skrow"><span class="skname">Process Optimisation</span><span class="skproof" onclick="go('journey')">RM → Unit Head → TL</span></div>
+        <div class="skrow"><span class="skname">Solution Design</span><span class="skproof" onclick="go('tools')">5 tools, 0 eng. team</span></div>
+      </div>
     </div>
   </div>
 </div>
